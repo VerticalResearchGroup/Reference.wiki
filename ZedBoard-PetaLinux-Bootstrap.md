@@ -23,7 +23,7 @@ The following prerequisites are assumed.
     `petalinux-build`  
    In the past the first-stage bootloader was compiled separately using the Xilinx SDK. Now it is built by the PetaLinux toolchain.
 6. Package results. The first-stage bootloader should be located inside of the build images directory.  
-    `petalinux-package --bot --fsbl <PATH_TO_IMAGE_DIR>/<FSBL_NAME> --fpga <PATH_TO_BITFILE_DIR>/<BITFILE_NAME> --u-boot`
+    `petalinux-package --boot --fsbl <PATH_TO_IMAGE_DIR>/<FSBL_NAME> --fpga <PATH_TO_BITFILE_DIR>/<BITFILE_NAME> --u-boot`
 7. Copy the following files onto the first FAT32 partition of an SD card to get it to boot.
 * BOOT.BIN
 * image.ub
