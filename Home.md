@@ -2,4 +2,4 @@ This repository serves solely to provide a means of hosting reference documents/
 
 # Zedboard
 * [Zedboard PetaLinux Bootstrap](ZedBoard-PetaLinux-Bootstrap)
-    * [Murata 1DX PMOD PetaLinux Firmware](Zedboard-Murata-1DX-PMOD)
+* [Murata 1DX PMOD PetaLinux Firmware](Zedboard-Murata-1DX-PMOD)
