@@ -11,13 +11,13 @@ Parenthesizes come after the array delimiters.
 While it is possible to define an array of interfaces in most current SV compilers, the Xilinx Vivado compiler at least does NOT support iterating over such an array in a _combinatorial_ for loop. This means that some code like this is illegal.
 
     for(int i = 0; i < INTF_CNT; i++) begin
-      data = axi4_s.w_data;
+      data = axi4_s[i].w_data;
     end
 
 At the same time, you can iterate over an array of interfaces with a _generate_ for loop, so this code is legal.
 
     for(genvar i = 0; i < INTF_CNT; i++) begin
-      assign data = axi4_s.w_data;
+      assign data = axi4_s[i].w_data;
     end
 ## Parameterized Interfaces
 There is a weird semantic gap when it comes to instantiating a parameterized interface that can cause some confusion. With a parameterized interface, the modification to the parameter is done with the interface that is used to _connect to_ the module that uses the interface. The parameter value is _not_ set in the module's port list.
