@@ -1,5 +1,39 @@
 The below are a reference to a variety of useful SystemVerilog features and the expected behavior that results.
 
+# Interfaces
+Interfaces, while extremely handy for simplifying module connections, have a couple of quirks that are non-intuitive.
+## Interface Array Declaration
+Parenthesizes come after the array delimiters.
+
+    axi4_intf m_axi[INTF_CNT]();
+
+## Interface Array Iteration
+While it is possible to define an array of interfaces in most current SV compilers, the Xilinx Vivado compiler at least does NOT support iterating over such an array in a _combinatorial_ for loop. This means that some code like this is illegal.
+
+    for(int i = 0; i < INTF_CNT; i++) begin
+      data = axi4_s.w_data;
+    end
+
+At the same time, you can iterate over an array of interfaces with a _generate_ for loop, so this code is legal.
+
+    for(genvar i = 0; i < INTF_CNT; i++) begin
+      assign data = axi4_s.w_data;
+    end
+## Parameterized Interfaces
+There is a weird semantic gap when it comes to instantiating a parameterized interface that can cause some confusion. With a parameterized interface, the modification to the parameter is done with the interface that is used to _connect to_ the module that uses the interface. The parameter value is _not_ set in the module's port list.
+
+This means that the following is incorrect.
+
+    module axi_endpoint #(int parameter DATA_WIDTH = 32)(axi4_intf.slave #(.DATA_WIDTH(DATA_WIDTH)) axi4_s);
+
+The interfaces in a module's port list is not where the parameterization happens. It instead happens in whatever is the top level declaration of the interface instance.
+
+    axi4_intf #(.DATA_WIDTH(32)) axi4_s();
+
+    axi_endpoint #(DATA_WIDTH(32)) axi_endpoint_inst(axi4_s);
+
+The module that the parameterized interface instance is connected to will inherit the specified width. Note that there is no automatic correlation between the interface's DATA_WIDTH parameter and the module's DATA_WIDTH parameter. It is up to the engineer to make sure the two line up, otherwise there can be synthesis or simulation errors.
+
 # Packed Ordering
 Datatypes of the packed type can be flattened out into an array of bits and concatenated in various fashions. The following demonstrate the various ways in which the ordering works.
 ## Packed Structs
