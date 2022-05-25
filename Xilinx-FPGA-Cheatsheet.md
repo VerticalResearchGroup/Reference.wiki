@@ -34,3 +34,5 @@ BUFG_GT gt_clk_bufg(
   .O(gt_ref_clk)
 );
 ```
+
+The usage of the signal coming out of ODIV2 is intentional. The O output from the IBUF is only usable by the transceiver itself.
