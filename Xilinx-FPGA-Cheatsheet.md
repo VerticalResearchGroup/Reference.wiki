@@ -48,3 +48,7 @@ Note the presence of the clk2. To determine what the full path to the BUFG_GT is
 The errors that have been documented as resulting from this problem are as follows.
 * Timing Total Pulse Width Violation
 * Place 30-754
+
+References
+* [Vivado Timing Closure Techniques, Total Pulse Width Violation (TPWS) Part 1](https://support.xilinx.com/s/article/1033206?language=en_US)
+* [UG572](https://docs.xilinx.com/v/u/en-US/ug572-ultrascale-clocking) Chapter 2: Clocking Resources - BUFG_GT and BUFG_GT_SYNC
