@@ -11,7 +11,7 @@ T_IDELAYRESOLUTION = 1/(32 x 2 x F_REF)
 
 Reference: [DS187](https://www.xilinx.com/content/dam/xilinx/support/documentation/data_sheets/ds187-XC7Z010-XC7Z020-Data-Sheet.pdf)
 
-# Clocking
+# GT Transceivers
 ## Transceiver Reference Clocks
 In instances where one needs a clock signal but the only ones available are coming in on the GT transceiver clocks, they must be routed through some GT specific BUFGs before being used. The chain is demonstrated below as follows.
 
