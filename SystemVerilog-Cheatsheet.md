@@ -47,3 +47,12 @@ Datatypes of the packed type can be flattened out into an array of bits and conc
     logic [7:0] lower_byte;
     logic [15:0] packed_vector;
     assign {upper_byte, lower_byte} = packed_vector;
+
+# Bindfiles
+Bindfiles are an extremely useful construct for simulation purposes, but they do have a couple of cases where a syntax template is useful.
+## Parameterized Bindfiles
+Bindfiles can also have parameters like regular modules, but they require manual connection in the bind command like so.
+
+    bind rtl_module bind_module #(.DATA_WIDTH(PARENT_DATA_WIDTH)) bind_module_inst(.*);
+
+In the above, the PARENT_DATA_WIDTH parameter passed in is the name of a parameter that exists in the rtl_module that bind_module is being bound to. This needs to be done for all parameters one wants to have overridden in the bind module.
