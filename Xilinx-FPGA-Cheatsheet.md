@@ -66,5 +66,5 @@ This behavior is present in at least Vivado 2022.1.
 When filling out a device tree entry for a PL component for Linux, the "interrupts" field requires an interrupt number. If one looks at PG201 or UG1085, they note that the PL group 0 interrupts start at 121. This is **not** the starting offset that the device tree entry wants. The GIC interrupt cell has three fields, the first of which indicates whether something is a private peripheral/per processor interrupt (PPI) or shared processor interrupt (SPI). For both PPI and SPI, their interrupt numbers start at 0, with PPIs topping out at 31. As the PL interrupts are SPI, there is an implicit offset of 32 that needs to be applied to the interrupt index in the Xilinx user guide. As such the "first" PL interrupt number for the device tree entry is actually 89.
 
 References
-[UG1085](https://docs.xilinx.com/r/en-US/ug1085-zynq-ultrascale-trm/System-Interrupts?tocId=PD9FTob69sVTjQEM8sOQ~g)
-[GIC YAML](https://github.com/Xilinx/linux-xlnx/blob/master/Documentation/devicetree/bindings/interrupt-controller/arm,gic.yaml)
+* [UG1085](https://docs.xilinx.com/r/en-US/ug1085-zynq-ultrascale-trm/System-Interrupts?tocId=PD9FTob69sVTjQEM8sOQ~g)
+* [GIC YAML](https://github.com/Xilinx/linux-xlnx/blob/master/Documentation/devicetree/bindings/interrupt-controller/arm,gic.yaml)
