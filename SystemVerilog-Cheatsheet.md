@@ -30,9 +30,22 @@ The interfaces in a module's port list is not where the parameterization happens
 
     axi4_intf #(.DATA_WIDTH(32)) axi4_s();
 
-    axi_endpoint #(DATA_WIDTH(32)) axi_endpoint_inst(axi4_s);
+    axi_endpoint axi_endpoint_inst(axi4_s);
 
-The module that the parameterized interface instance is connected to will inherit the specified width. Note that there is no automatic correlation between the interface's DATA_WIDTH parameter and the module's DATA_WIDTH parameter. It is up to the engineer to make sure the two line up, otherwise there can be synthesis or simulation errors.
+The module that the parameterized interface instance is connected to will inherit the specified width.
+
+## Inheriting Interface Parameters
+It is possible to get the parameter value of an interface by accessing it as if it were an interface member like so:
+
+    localparam int DATA_WIDTH = s_axis.DATA_WIDTH;
+
+The issue is that not all synthesis tools support this. Internally the first version of Vivado that supported this was 2022.1.
+
+An alternative is to make use of the $bits function, like so.
+
+    localparam int DATA_WIDTH = $bits(s_axis.tdata);
+
+This way one does not need to pass down duplicate parameter values that may not match that of the interfaces used.
 
 # Packed Ordering
 Datatypes of the packed type can be flattened out into an array of bits and concatenated in various fashions. The following demonstrate the various ways in which the ordering works.
