@@ -54,13 +54,29 @@ References
 * [UG572](https://docs.xilinx.com/v/u/en-US/ug572-ultrascale-clocking) Chapter 2: Clocking Resources - BUFG_GT and BUFG_GT_SYNC
 
 # Ethernet IP Cores
-## QPLL Reset
+## 10G/25G EMAC
+### QPLL Reset
 In at least the 10G/25G ethernet IP core, Xilinx added a qpllreset_in_0 port sometime around Vivado 2020.1. The purpose of this port is self-explanatory from its name, it is for resetting the QPLLs that generate the user TX and RX clocks using the GT reference clock as an input. As such in those cases where the GT reference clock might not be stable immediately upon power-on, this reset helps delay initialization of the QPLLs until the clock has stabilized. The necessity of this port is because the preexisting sys_reset port does not actually connect to the QPLLs, nor is there any other reset signal internal to the IP core that triggers a reset of the QPLLs when sys_reset is toggled. More specifically, while there is a QPLL reset port in one of the internal modules, this port is hooked up to an undeclared net that is further not connected to anything else.
 
-## RX User Reset
+### RX User Reset
 In the 10G/25G ethernet IP core, when the RX clock is run independently of the TX clock, the RX user reset does not actually start out asserted. This can cause problems because it will remain deasserted for a short period when the RX clock actually starts running, meaning any logic that was dependent on the RX user reset to actually reset itself will be in an undefined state. By the time the RX user reset actually asserts, in simulation at least, the damage will already have been done. The work around for this is to have a separate reset signal that starts out asserted and only deasserts upon detection of a falling edge of the RX user reset.
 
 This behavior is present in at least Vivado 2022.1.
+
+## 1G/10G/25G Switching Ethernet Subsystem
+### PTP Timestamp and Clock
+In this IP, Xilinx now handles doing the clock domain crossing of the PTP timestamp into the TX and RX domains for you. This would be fine, except they don't document the relevance of a new clock port, **timer_clk_in**, that seems to serve as the source clock for the PTP TS. Set this clock to whatever clock the PTP TS generator module is running in.
+
+### Configuration Vector Port
+There is a **configuration_vector** port that is not detailed in PG292, instead requiring you to go to PG047 to get what the individual bits are. Reproduced here for simplicity.
+
+| Bit | Purpose |
+|---------------------------|------------------------|
+| 0 | Unidirectional enable, 1 to enable TX regardless of RX status, 0 for normal operation. |
+| 1 | Loopback, 1 for loopback. |
+| 2 | Power down, 1 for power down. |
+| 3 | Isolate, 1 to electrically isolate the GMII. |
+| 4 | Auto-negotiation enable, 1 for AN on. |
 
 # Zynq US+ Interrupt Numbers
 When filling out a device tree entry for a PL component for Linux, the "interrupts" field requires an interrupt number. If one looks at PG201 or UG1085, they note that the PL group 0 interrupts start at 121. This is **not** the starting offset that the device tree entry wants. The GIC interrupt cell has three fields, the first of which indicates whether something is a private peripheral/per processor interrupt (PPI) or shared processor interrupt (SPI). For both PPI and SPI, their interrupt numbers start at 0, with PPIs topping out at 31. As the PL interrupts are SPI, there is an implicit offset of 32 that needs to be applied to the interrupt index in the Xilinx user guide. As such the "first" PL interrupt number for the device tree entry is actually 89.
